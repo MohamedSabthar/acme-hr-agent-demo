@@ -3,3 +3,4 @@ generated
 Config.toml
 config.toml
 tests/evaluation-reports/
+trace_enabled.bal
