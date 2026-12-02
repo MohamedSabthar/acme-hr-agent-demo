@@ -2,6 +2,8 @@ openapi: 3.0.1
 info:
   title: HR Agent Service
   version: 1.0.0
+servers:
+  - url: /
 paths:
   /chat:
     post:
