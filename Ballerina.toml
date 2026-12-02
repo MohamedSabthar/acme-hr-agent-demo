@@ -1,0 +1,5 @@
+
+[workspace]
+title = "HR Agent Project"
+packages = ["hr_agent_service"]
+
