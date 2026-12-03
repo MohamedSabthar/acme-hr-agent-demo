@@ -1,4 +1,5 @@
 [package]
+distribution = "2201.14.2"
 org = "studio"
 name = "hr_agent_service"
 version = "0.1.0"
