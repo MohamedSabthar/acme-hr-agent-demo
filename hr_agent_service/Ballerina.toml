@@ -3,12 +3,8 @@ org = "studio"
 name = "hr_agent_service"
 version = "0.1.0"
 title = "HR Agent Service"
+distribution = "2201.13.4"
 
 [build-options]
 sticky = true
 observabilityIncluded = true
-
-[[dependency]]
-org = "ballerina"
-name = "websocket"
-version = "2.16.0"
