@@ -1,18 +1,10 @@
-import ballerina/ai;
-import ballerina/http;
+import ballerinax/ai.wso2.integration;
 
-listener ai:Listener agentChatListener = new (listenOn = check http:getDefaultListener());
+listener integration:CloudVoiceListener voiceListener = new (8080);
 
-service /hr\-agent on agentChatListener {
-    resource function post chat(@http:Payload ai:ChatReqMessage request)
-            returns ai:ChatRespMessage|error {
-        string stringResult = check hrAgent.run(request.message, sessionId = request.sessionId);
-        return {message: stringResult};
-    }
-
-    resource function post decision(@http:Payload ai:DecisionMessage request) returns ai:ChatRespMessage|error {
-        ai:Resume resume = {decisions: request.decisions};
-        string result = check hrAgent.run(resume, request.sessionId);
-        return {message: result};
+isolated service integration:VoiceService on voiceListener {
+    isolated remote function onChatMessage(integration:ChatMessage message) returns string|error {
+        string response = check hrAgent.run(message.message, sessionId = message.sessionId);
+        return response;
     }
 }
